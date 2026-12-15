@@ -1,11 +1,13 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: Ruby (nhóm 1 thành viên — Nguyễn Tuấn Dũng, MSSV gốc: `2A202603859`; dạng chỉ chữ số cho kiểm tự động: `2202603859`)
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): RUBY
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Nguyễn Tuấn Dũng | 2202603859 | P1, P3 | Hợp đồng ranh giới (`starter/contracts.py`, CP1) và quy lỗi trọn chuỗi (`starter/attribution.py`, CP3) |
+| Nguyễn Tuấn Dũng | 2202603859 | P2, P5 | Chỉ số trọn chuỗi & so có cặp (`starter/full_chain.py`, `starter/compare.py`, CP2/CP4); cổng sẵn sàng, hồ sơ & kịch bản demo (`starter/readiness.py`, `submission/*`, CP0/CP5/CP6) |
+| Nguyễn Tuấn Dũng | 2202603859 | P4 | Sửa lỗi B1–B5, các ca biên T1–T5 và mở rộng ST2 trong `product/*.py` (CP4) |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
