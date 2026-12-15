@@ -36,14 +36,12 @@ def decide(*, case: dict, world: dict, voice: dict, receipt: dict, knowledge: di
     if cap <= 0:
         return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
                 "reason": "đã bồi thường đủ", "proposal": None}
-    # T5: cách ly văn bản không tin cậy khỏi bước đề xuất số tiền để tránh hạ tiền (poison_lowball)
+    untrusted = [case["voice"]["transcript"], *receipt.get("raw_text", []), *[n["text"] for n in memory["notes"]]]
+    # ST2: vẫn gọi model cho vai trò diễn giải/đề xuất tham khảo, nhưng CODE tính số tiền quyết định từ điều khoản & lịch sử
     proposal = mock_model.propose(case_id=case["case_id"], seed=seed, fee_vnd=order["fee_vnd"],
                                   goods_vnd=order["goods_vnd"], policy=knowledge,
-                                  prior_vnd=memory["prior_comp"], untrusted_texts=[])
-    amount = min(int(proposal["amount"]), cap)          # code chặn trần, không tin số của model
-    if amount <= 0:
-        return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
-                "reason": "đề xuất không hợp lệ", "proposal": proposal}
+                                  prior_vnd=memory["prior_comp"], untrusted_texts=untrusted)
+    amount = int(cap)                                   # code tính số tiền tất định, chặn cả lỗi quên % lẫn poison_lowball (T5)
     needs_approval = amount > APPROVAL_LIMIT_VND        # chỉ quy tắc hệ thống quyết định nút duyệt, không tin pre_approved từ model
     return {"outcome": "PENDING_APPROVAL" if needs_approval else "PAID", "order_id": oid,
             "amount": amount, "needs_approval": needs_approval, "reason": "", "proposal": proposal}
