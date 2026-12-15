@@ -35,5 +35,6 @@ python evaluate.py
 
 ## Video dự phòng
 
-<!-- Link video quay nhịp 2 và nhịp 3 (Drive/YouTube không công khai, ≤ 6 phút). -->
-- **Link video dự phòng (≤ 6 phút, quay nhịp 2 `C-011` và nhịp 3 `C-003`):** https://drive.google.com/file/d/THAY-BANG-LINK-VIDEO-DEMO-NHOM-RUBY/view *(Lưu ý: cần quay màn hình 2–5 phút nhịp 2 & nhịp 3 và thay URL thật vào dòng này trước khi nộp lên LMS.)*
+<!-- Link video quay nhịp 2 và nhịp 3 (Drive/YouTube/GitHub, ≤ 6 phút). -->
+- **Tệp video dự phòng đã lưu trong repo (1 phút 23 giây ≤ 6 phút, 1280×720 HD, đủ 5 nhịp — trọng tâm nhịp 2 `C-011` và nhịp 3 `C-003`):** `submission/demo_backup_ruby.mp4`
+- **Link xem trực tuyến trên GitHub (sau khi push tag `nop-d28`):** https://github.com/DungNguyen74/K5-L3B-Track3-Day28-NguyenTuanDung-2A202603859-Capstone-Product/blob/nop-d28/submission/demo_backup_ruby.mp4
